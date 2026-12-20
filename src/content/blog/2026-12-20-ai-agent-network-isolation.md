@@ -3,7 +3,7 @@ title: "Your AI Agent Has Network Access. Where Can It Go?"
 meta_title: "Kubernetes NetworkPolicy for AI Agents: A Practical Design"
 description: "An AI agent that can browse can be talked into going elsewhere. How we bounded agent workloads with Kubernetes NetworkPolicy, and where that stops."
 date: 2026-12-20T12:00:00+02:00
-image: "/images/blog/2026/ai-agent-network-isolation/cover.png"
+image: "https://i.ibb.co/dXftDDY/ai-agent-network-isolation-hero.jpg"
 categories:
   - "Platform Engineering"
 tags:
@@ -18,9 +18,8 @@ draft: true
 author: "Oren Sultan"
 ---
 
-<!-- blog:image role="cover" id="ai-agent-network-isolation-hero" -->
-[IMAGE_PROMPT: Wide illustration of a small robot inside a glass enclosure with a few clearly labeled doors, most closed, clean technical style, 16:9.]
-<!-- /blog:image -->
+<!-- image_prompt:archive index=1 role=cover id=ai-agent-network-isolation-hero b64=V2lkZSBpbGx1c3RyYXRpb24gb2YgYSBzbWFsbCByb2JvdCBpbnNpZGUgYSBnbGFzcyBlbmNsb3N1cmUgd2l0aCBhIGZldyBjbGVhcmx5IGxhYmVsZWQgZG9vcnMsIG1vc3QgY2xvc2VkLCBjbGVhbiB0ZWNobmljYWwgc3R5bGUsIDE2Ojku -->
+
 
 ## TL;DR
 
@@ -101,7 +100,8 @@ spec:
         - { protocol: TCP, port: 443 }
 ```
 
-[IMAGE_PROMPT: Simple network diagram: gateway to agent allowed, other pods to agent blocked, agent to queue and internet allowed, agent to metadata service blocked. 16:9.]
+<!-- image_prompt:archive index=2 b64=U2ltcGxlIG5ldHdvcmsgZGlhZ3JhbTogZ2F0ZXdheSB0byBhZ2VudCBhbGxvd2VkLCBvdGhlciBwb2RzIHRvIGFnZW50IGJsb2NrZWQsIGFnZW50IHRvIHF1ZXVlIGFuZCBpbnRlcm5ldCBhbGxvd2VkLCBhZ2VudCB0byBtZXRhZGF0YSBzZXJ2aWNlIGJsb2NrZWQuIDE2Ojku -->
+![Simple network diagram: gateway to agent allowed, other pods to agent blocked, agent to queue and internet allowed, a...](https://i.ibb.co/vCPBd8C0/img-2.jpg)
 
 ## The line that matters most
 
