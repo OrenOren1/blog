@@ -25,6 +25,10 @@ author: "Oren Sultan"
 
 An AI agent with network access is a workload that decides at runtime where to connect. Prompts are not a security boundary. We gave each agent workload explicit rules for who can call it and where it can connect, blocked the cloud metadata endpoint, and gave it its own identity. NetworkPolicy gets you far, but not all the way.
 
+*Narrated by an AI version of my voice.*
+
+<audio controls preload="none" src="/audio/ai-agent-network-isolation.m4a"></audio>
+
 ## The risk
 
 One of our customers runs autonomous AI agents that have to reach external sites to do their job. That is the whole product.
