@@ -2,7 +2,7 @@
 title: "Your AI Agent Has Network Access. Where Can It Go?"
 meta_title: "Kubernetes NetworkPolicy for AI Agents: A Practical Design"
 description: "An AI agent that can browse can be talked into going elsewhere. How we bounded agent workloads with Kubernetes NetworkPolicy, and where that stops."
-date: 2026-12-20T12:00:00+02:00
+date: 2025-12-15T12:00:00+02:00
 image: "https://i.ibb.co/dXftDDY/ai-agent-network-isolation-hero.jpg"
 categories:
   - "Platform Engineering"
