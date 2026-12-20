@@ -1,6 +1,6 @@
 ---
 title: "Adapting a Helm Chart Suite for OpenShift: 7 Patterns from a Real Deployment"
-meta_title: "Helm Charts for OpenShift: 7 Proven Patterns (Visa Case Study)"
+meta_title: "Helm Charts for OpenShift: 7 Proven Patterns (Customer Case Study)"
 description: "Seven battle-tested patterns for adapting Helm chart suites to OpenShift — from a real enterprise deployment: platform value layers, restricted-v2 helpers, runtime CA injection, Kyverno policies, and migrating Python-built Jobs to Helm."
 date: 2026-05-19T00:00:00+00:00
 image: "https://i.ibb.co/5WSzGDpV/helm-openshift-patterns-hero.jpg"
@@ -31,6 +31,10 @@ author: "Oren Sultan"
 Moving a Helm chart suite from vanilla Kubernetes to OpenShift is not a lift-and-shift — and a production deployment for an enterprise customer on OpenShift 4.18 made that very clear, very fast. This post documents seven patterns applied to an on-premises agent platform with 10+ services: a platform value layer that isolates OpenShift overrides, restricted-v2 security context helpers (with explicit UID/GID validation), runtime CA injection via init containers, an umbrella + library chart architecture, Kyverno ClusterPolicies as cluster-level enforcement, a 4-layer Argo CD value composition strategy, and — newest — migrating Python-built Job specs into Helm-owned CronJob templates with a transitional ConfigMap bridge. The goal throughout: one portable chart, multiple platforms, no Dockerfile forks, no application code that knows what OpenShift is.
 
 ---
+
+*Narrated by an AI version of my voice.*
+
+<audio controls preload="none" src="/audio/helm-openshift-patterns.m4a"></audio>
 
 ## "It Works on kind" — Until a Real Enterprise Cluster
 
