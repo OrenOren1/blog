@@ -26,13 +26,26 @@ author: "Oren Sultan"
 
 An AI agent with network access is a workload that decides at runtime where to connect. Prompts are not a security boundary. We gave each agent workload explicit rules for who can call it and where it can connect, blocked the cloud metadata endpoint, and gave it its own identity. NetworkPolicy gets you far, but not all the way.
 
-## The problem with a helpful agent
+## The risk
 
-One of our customers runs autonomous AI agents that have to reach external sites to do their job. That is the whole product. So "deny all egress" was never on the table.
+One of our customers runs autonomous AI agents that have to reach external sites to do their job. That is the whole product.
 
-It also means the agent reads content that nobody on the team wrote. A page can contain instructions, and a model can follow them. You can improve the system prompt all day, but I would not bet production credentials on it.
+It also means an agent reads content that nobody on the team wrote. A page can contain instructions, and a model can follow them. That is prompt injection, and it turns a helpful agent into someone else's hands inside your cluster.
 
-So we asked a different question: if the agent is fully convinced to misbehave, what can it physically reach?
+In a default Kubernetes setup, those hands reach a lot:
+
+- **Other pods.** Without a NetworkPolicy, any pod can call any other pod, including internal services that trust their neighbors.
+- **Cloud credentials.** A pod that can reach the metadata service at `169.254.169.254` may be able to obtain the node's role.
+- **Data stores.** Queues, caches and databases are only a connection away.
+- **The way out.** Whatever the agent reads inside, it can send to any address outside.
+
+One poisoned web page could become a problem for the whole cluster and the cloud account behind it.
+
+## Why we needed this solution
+
+The easy answers did not work. "Deny all egress" would have broken the product. A better system prompt lowers the odds but guarantees nothing, and I would not bet production credentials on it.
+
+So we asked a different question: if the agent is fully convinced to misbehave, what can it physically reach? We wanted the answer to be short, written in code, and reviewable in a pull request.
 
 ## Question one: who can call it?
 
