@@ -291,6 +291,18 @@ const { data } = post;
         const speedMenu = document.querySelector('[data-tts-speed-menu]');
         const speedLabel = document.querySelector('[data-tts-speed-label]');
 
+        // A post with its own narration plays that file instead of the browser voice.
+        const recording = content && content.querySelector('audio');
+        if (listenBtn && recording) {
+          if (listenBtn.dataset.recordingBound) return;
+          listenBtn.dataset.recordingBound = 'true';
+          const label = listenBtn.querySelector('span');
+          listenBtn.addEventListener('click', () => (recording.paused ? recording.play() : recording.pause()));
+          recording.addEventListener('play', () => { label.textContent = 'Pause'; });
+          recording.addEventListener('pause', () => { label.textContent = 'Listen'; });
+          return;
+        }
+
         if (!listenBtn || !content || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
           if (listenBtn) listenBtn.hidden = true;
           return;
