@@ -121,6 +121,16 @@ This is the part I would not skip in a design review.
 - **Rules are additive.** A second policy selecting the same pod can only open more.
 - **DNS is a channel.** Allowing resolution allows some data to leave through it.
 
+## Update, December 2026: worth adding
+
+This post describes work from December 2025. Three things I would add today, especially on EKS:
+
+- **Enforcement has to be switched on.** With the Amazon VPC CNI you enable it explicitly (`enableNetworkPolicy`).
+- **Mind the startup gap.** In the default "standard" mode, a new pod is default-allow until its policies are in place. "Strict" mode starts it default-deny, and then every destination it needs must be in a policy.
+- **Allowed paths still leak.** An injected agent can send data to a destination you permit. Network rules limit the damage; they do not stop the injection.
+
+For domain-based egress rules, EKS Auto Mode now offers [DNS-based network policies](https://docs.aws.amazon.com/eks/latest/userguide/auto-net-pol.html).
+
 ## What I would add next
 
 For domain-level control, put an egress proxy in the path and allow the agent to reach only the proxy, or use FQDN policies such as the ones Cilium offers. A proxy also gives you a log of every destination, which is what you want during an incident.
@@ -135,6 +145,7 @@ Start small: pick one agent workload, write down everything it needs to reach, a
 
 - [Kubernetes: Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 - [AWS: IAM roles for service accounts](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html)
+- [AWS: Kubernetes network policies on EKS](https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy.html)
 - [Cilium: DNS-based policies](https://docs.cilium.io/en/stable/security/policy/language/#dns-based)
 
 ---
