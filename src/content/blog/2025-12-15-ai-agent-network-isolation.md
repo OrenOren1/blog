@@ -121,9 +121,9 @@ This is the part I would not skip in a design review.
 - **Rules are additive.** A second policy selecting the same pod can only open more.
 - **DNS is a channel.** Allowing resolution allows some data to leave through it.
 
-## Update, December 2026: worth adding
+## The policy is written. Is it enforced?
 
-This post describes work from December 2025. Three things I would add today, especially on EKS:
+Three things can quietly undo the work above, especially on EKS:
 
 - **Enforcement has to be switched on.** With the Amazon VPC CNI you enable it explicitly (`enableNetworkPolicy`).
 - **Mind the startup gap.** In the default "standard" mode, a new pod is default-allow until its policies are in place. "Strict" mode starts it default-deny, and then every destination it needs must be in a policy.
