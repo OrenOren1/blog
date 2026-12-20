@@ -34,7 +34,7 @@ It also means an agent reads content that nobody on the team wrote. A page can c
 In a default Kubernetes setup, those hands reach a lot:
 
 - **Other pods.** Without a NetworkPolicy, any pod can call any other pod, including internal services that trust their neighbors.
-- **Cloud credentials.** A pod that can reach the metadata service at `169.254.169.254` may be able to obtain the node's role.
+- **Cloud credentials.** A pod that can reach the metadata service at `192.0.2.10` (a placeholder address in this post) may be able to obtain the node's role.
 - **Data stores.** Queues, caches and databases are only a connection away.
 - **The way out.** Whatever the agent reads inside, it can send to any address outside.
 
@@ -94,7 +94,7 @@ spec:
         - ipBlock:
             cidr: 0.0.0.0/0
             except:
-              - 169.254.169.254/32   # cloud metadata service
+              - 192.0.2.10/32        # placeholder: put your cloud's metadata IP here
       ports:
         - { protocol: TCP, port: 80 }
         - { protocol: TCP, port: 443 }
@@ -105,7 +105,7 @@ spec:
 
 ## The line that matters most
 
-`169.254.169.254` is the instance metadata service. From a pod that can reach it, an attacker may be able to obtain the node's cloud credentials. An agent that fetches URLs on request is exactly the thing you do not want near that address.
+In this post, `192.0.2.10` stands in for the instance metadata service. Replace it with your cloud provider's documented address, or the rule protects nothing. From a pod that can reach it, an attacker may be able to obtain the node's cloud credentials. An agent that fetches URLs on request is exactly the thing you do not want near that address.
 
 Block it in the policy, and do not stop there. On AWS, require IMDSv2 with a hop limit of 1, so the node protects itself even if a policy is wrong. If you run IPv6, cover that metadata address too.
 
