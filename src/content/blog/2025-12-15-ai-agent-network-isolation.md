@@ -14,7 +14,7 @@ tags:
   - "helm"
   - "aws"
 source: "ai-ml"
-draft: true
+draft: false
 author: "Oren Sultan"
 ---
 
@@ -154,7 +154,7 @@ Start small: pick one agent workload, write down everything it needs to reach, a
 
 ---
 
-*Found this useful? Follow me on [LinkedIn](https://www.linkedin.com/in/orensultan/) or [Medium](https://medium.com/@orensultan) for more on platform engineering and agentic AI/DevOps.*
+*Found this useful? Follow me on [LinkedIn](https://linkedin.com/in/oren-sultan-0527bab6) for more on platform engineering and agentic AI/DevOps.*
 
 <!-- SOCIAL SNIPPETS
 LinkedIn:
